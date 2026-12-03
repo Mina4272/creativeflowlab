@@ -4,16 +4,17 @@
   let canvas=document.getElementById('ink-canvas'),engine=null,frame=0,lastFrame=0,drag=null,lastDragTime=0,frameCount=0,disposed=false;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const textCanvas=document.createElement('canvas');
-  const paletteImages={warm:new Image(),iridescent:new Image()};
-  paletteImages.warm.src='assets/ink-background.png';paletteImages.iridescent.src='assets/iridescent-portrait-hd.png';
+  const paletteImages={warm:new Image(),iridescent:new Image(),latte:new Image()};
+  paletteImages.warm.src='assets/ink-background.png';paletteImages.iridescent.src='assets/iridescent-portrait-hd.png';paletteImages.latte.src='assets/latte-art-portrait.png';
   const iridescentDesktop=new Image();iridescentDesktop.src='assets/iridescent-desktop-hd.png';let desktopImageReady=false;
+  const latteDesktop=new Image();latteDesktop.src='assets/latte-art-desktop.png';let latteDesktopReady=false;
   const paletteButtons=[...document.querySelectorAll('.palette-switch button')];
   const parameters=new URLSearchParams(location.search);
   let savedPalette='warm';try{savedPalette=localStorage.getItem('ink-water-palette')||'warm';}catch{}
   let paletteName=parameters.get('palette')||(parameters.has('light')?'warm':savedPalette);
   if(!Object.hasOwn(paletteImages,paletteName))paletteName='warm';
   const status=document.getElementById('interaction-status');
-  const tx=key=>window.vanchuanI18n?.(key)??({ 'title.warm':'Ink / Water — Create Daily','title.iridescent':'Ink / Water — Iridescent','sound.ariaOn':'Turn sound off','sound.ariaOff':'Turn sound on','sound.onUpper':'SOUND ON','sound.offUpper':'SOUND OFF','status.audioError':'Audio could not start. You can try the sound button again.','status.inkRestored':'The original ink composition has been restored.','status.warmSelected':'Warm black-ink palette selected.','status.iridescentSelected':'Iridescent oil-film palette selected.','status.paletteError':'One palette could not load. The available palette is shown.','status.imageError':'The image is still visible, but the interactive renderer could not start.'}[key]||key);
+  const tx=key=>window.vanchuanI18n?.(key)??({ 'title.warm':'Ink / Water — Create Daily','title.iridescent':'Ink / Water — Iridescent','title.latte':'Coffee / Milk — Latte Art','sound.ariaOn':'Turn sound off','sound.ariaOff':'Turn sound on','sound.onUpper':'SOUND ON','sound.offUpper':'SOUND OFF','status.audioError':'Audio could not start. You can try the sound button again.','status.inkRestored':'The original ink composition has been restored.','status.warmSelected':'Warm black-ink palette selected.','status.iridescentSelected':'Iridescent oil-film palette selected.','status.latteSelected':'Latte Art palette selected.','status.paletteError':'One palette could not load. The available palette is shown.','status.imageError':'The image is still visible, but the interactive renderer could not start.'}[key]||key);
   const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 
   const music=document.getElementById('ambient-audio'),waterDrop=document.getElementById('drop-audio');
@@ -36,8 +37,8 @@
   function dropSound(){if(!soundEnabled||performance.now()-lastDrop<180)return;lastDrop=performance.now();const drop=waterDrop.cloneNode();drop.volume=.28;drop.playbackRate=.9+Math.random()*.18;drop.play().catch(()=>{});}
 
   function letterLine(context,word,x,y,size,horizontalScale){
-    context.save();context.translate(x,y);context.scale(horizontalScale,1);context.font=`${size}px InkDisplay`;context.fillStyle=paletteName==='iridescent'?'#f0fcf8':'#070b08';context.textBaseline='alphabetic';
-    if(paletteName==='iridescent'){context.shadowColor='rgba(0,0,0,.65)';context.shadowBlur=5;context.shadowOffsetY=1;}
+    context.save();context.translate(x,y);context.scale(horizontalScale,1);context.font=`${size}px InkDisplay`;context.fillStyle=['iridescent','latte'].includes(paletteName)?'#fff5e8':'#070b08';context.textBaseline='alphabetic';
+    if(['iridescent','latte'].includes(paletteName)){context.shadowColor='rgba(0,0,0,.65)';context.shadowBlur=5;context.shadowOffsetY=1;}
     let offset=0;for(const letter of word){context.fillText(letter,offset,0);offset+=context.measureText(letter).width-size*.03;}context.restore();
   }
   function paintType(width,height,dpr){
@@ -54,7 +55,7 @@
     const dpr=Math.min(devicePixelRatio||1,2,4096/Math.max(width,height),Math.sqrt(8294400/(width*height)));
     return {width,height,dpr};
   }
-  function selectedImage(){const {width,height}=dimensions();return paletteName==='iridescent'&&desktopImageReady&&width/height>=1.15?iridescentDesktop:paletteImages[paletteName];}
+  function selectedImage(){const {width,height}=dimensions();if(width/height>=1.15){if(paletteName==='iridescent'&&desktopImageReady)return iridescentDesktop;if(paletteName==='latte'&&latteDesktopReady)return latteDesktop;}return paletteImages[paletteName];}
   function resize(){
     if(!engine)return;const {width,height,dpr}=dimensions();paintType(width,height,dpr);
     const image=selectedImage();if(engine.image!==image)engine.setPalette(image,paletteName==='iridescent'?1:0);
@@ -75,8 +76,8 @@
   function syncPalette(){
     document.body.dataset.palette=paletteName;stage.dataset.palette=paletteName;
     for(const button of paletteButtons)button.setAttribute('aria-pressed',String(button.dataset.palette===paletteName));
-    document.querySelector('meta[name="theme-color"]').setAttribute('content',paletteName==='iridescent'?'#020307':'#dce6df');
-    document.title=tx(paletteName==='iridescent'?'title.iridescent':'title.warm');
+    document.querySelector('meta[name="theme-color"]').setAttribute('content',paletteName==='iridescent'?'#020307':paletteName==='latte'?'#28150f':'#dce6df');
+    document.title=tx(paletteName==='iridescent'?'title.iridescent':paletteName==='latte'?'title.latte':'title.warm');
   }
   function selectPalette(name){
     if(!Object.hasOwn(paletteImages,name)||name===paletteName)return;
@@ -84,7 +85,7 @@
     if(engine){const {width,height,dpr}=dimensions();paintType(width,height,dpr);engine.setPalette(selectedImage(),name==='iridescent'?1:0);engine.updateText();engine.draw();canvas.dataset.impulses='0';resize();wake();}
     try{localStorage.setItem('ink-water-palette',name);}catch{}
     const url=new URL(location.href);url.searchParams.set('palette',name);history.replaceState(null,'',url);
-    status.textContent=tx(name==='iridescent'?'status.iridescentSelected':'status.warmSelected');
+    status.textContent=tx(name==='iridescent'?'status.iridescentSelected':name==='latte'?'status.latteSelected':'status.warmSelected');
   }
   for(const button of paletteButtons)button.addEventListener('click',()=>selectPalette(button.dataset.palette));
   syncPalette();
@@ -149,7 +150,8 @@
   Promise.all([
     Promise.all(imageLoads),
     document.fonts?.load('200px InkDisplay')||Promise.resolve(),
-    (iridescentDesktop.decode?iridescentDesktop.decode():new Promise((resolve,reject)=>{iridescentDesktop.onload=resolve;iridescentDesktop.onerror=reject;})).then(()=>{desktopImageReady=true;},()=>{})
+    (iridescentDesktop.decode?iridescentDesktop.decode():new Promise((resolve,reject)=>{iridescentDesktop.onload=resolve;iridescentDesktop.onerror=reject;})).then(()=>{desktopImageReady=true;},()=>{}),
+    (latteDesktop.decode?latteDesktop.decode():new Promise((resolve,reject)=>{latteDesktop.onload=resolve;latteDesktop.onerror=reject;})).then(()=>{latteDesktopReady=true;},()=>{})
   ]).then(([available])=>{
     if(!available.includes(paletteName)){paletteName=available.find(Boolean);if(!paletteName)throw Error('No palette images could load.');syncPalette();status.textContent=tx('status.paletteError');}
     const background=selectedImage();

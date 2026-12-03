@@ -49,6 +49,21 @@ body[data-palette=iridescent] .dialog{background:#050b14ed}
 body[data-palette=iridescent] .dialog::backdrop{background:#03050bc9}
 body[data-palette=iridescent] .about-content p:not(.eyebrow){color:#c7dadb}
 body[data-palette=iridescent] :focus-visible{outline-color:#bcfff2}
+body[data-palette=latte]{--paper:#28150f;--ink:#fff1df;color-scheme:dark}
+body[data-palette=latte] .ink-stage{background-image:url('assets/latte-art-portrait.png')}
+@media(min-aspect-ratio:23/20){body[data-palette=latte] .ink-stage{background-image:url('assets/latte-art-desktop.png')}}
+body[data-palette=latte] .type{color:#fff5e8;text-shadow:0 2px 7px #210c057a}
+body[data-palette=latte] .toolbar,body[data-palette=latte] .ink-control,body[data-palette=latte] .about-button{text-shadow:0 1px 5px #190a06b8}
+body[data-palette=latte] .symbol-button svg{border-color:#f0d8bba8;background:#28150f3d}
+body[data-palette=latte] .divider{background:#f0dcc080}
+body[data-palette=latte] .ink-control input::-webkit-slider-runnable-track{background:#f0dcc0}
+body[data-palette=latte] .ink-control input::-moz-range-track{background:#f0dcc0}
+body[data-palette=latte] .ink-control input::-webkit-slider-thumb{background:#fff5e8}
+body[data-palette=latte] .ink-control input::-moz-range-thumb{background:#fff5e8}
+body[data-palette=latte] .dialog{background:#21150fee}
+body[data-palette=latte] .dialog::backdrop{background:#160b07cc}
+body[data-palette=latte] .about-content p:not(.eyebrow){color:#ecdcc8}
+body[data-palette=latte] :focus-visible{outline-color:#f7dcb7}
 @media(max-width:700px){.palette-switch{bottom:65px;max-width:calc(100% - 32px)}}
 @media(min-width:1100px){.symbol-button{top:12px;left:20px;width:50px;height:50px}.symbol-button svg{width:28px;height:28px;padding:4px}.toolbar{top:14px;right:24px;height:44px;gap:22px}#sound,.menu-button{min-height:44px}.menu-button{width:40px}.ink-control{bottom:24px}.about-button{bottom:22px}}
 @media(max-width:600px){.type{font-size:43vw}.type-create{left:4%;top:29%}.type-daily{left:13%;top:48%}.toolbar{top:6px;right:10px;gap:10px;font-size:8px}.edition{letter-spacing:.09em}.divider{margin:0 2px;height:10px}#sound{gap:5px;letter-spacing:.08em}#sound svg{width:15px;height:15px}.symbol-button{top:6px;left:6px}.menu-button{width:27px}.ink-control{left:20px;bottom:20px;gap:17px;font-size:10px}.ink-control input{width:96px}.about-button{bottom:18px;right:20px;min-height:32px;font-size:10px}.dialog-content{width:calc(100% - 48px)}.dialog nav button{font-size:12vw}.about-content p:not(.eyebrow){font-size:14px}.close-dialog{right:15px;top:16px}}

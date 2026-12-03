@@ -9,12 +9,12 @@
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/bodoni-moda.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/ink-background.png" as="image">
-  <link rel="stylesheet" href="style.css?v=quality-6">
-  <link rel="stylesheet" href="palette-controls.css?v=modes-6">
+  <link rel="stylesheet" href="style.css?v=quality-7">
+  <link rel="stylesheet" href="palette-controls.css?v=modes-7">
   <script src="fluid.js?v=quality-5" defer></script>
-  <script src="app.js?v=quality-6" defer></script>
-  <script src="palette-controls.js?v=modes-7" defer></script>
-  <script src="language.js?v=1" defer></script>
+  <script src="app.js?v=quality-7" defer></script>
+  <script src="palette-controls.js?v=modes-8" defer></script>
+  <script src="language.js?v=2" defer></script>
 </head>
 <body data-page="ink">
   <audio id="ambient-audio" src="audio/ambient.mp3" preload="none" loop></audio>
@@ -30,10 +30,11 @@
       <button type="button" id="menu" class="menu-button" aria-label="Open menu" data-i18n-aria="ink.menuAria" aria-expanded="false" aria-controls="menu-dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
     </header>
     <label class="ink-control" for="ink-amount"><span data-i18n="ink.density">INK</span><input id="ink-amount" type="range" min="0" max="100" value="50" aria-label="Ink intensity" data-i18n-aria="ink.densityAria"></label>
-    <div class="palette-switch" data-options="three" role="group" aria-label="Page style" data-i18n-aria="palette.group">
+    <div class="palette-switch" data-options="four" role="group" aria-label="Page style" data-i18n-aria="palette.group">
       <button type="button" data-palette="classic" aria-pressed="false"><span class="palette-swatch swatch-classic" aria-hidden="true"></span><span data-i18n="palette.classic">Classic</span></button>
       <button type="button" data-palette="warm" aria-pressed="true"><span class="palette-swatch swatch-warm" aria-hidden="true"></span><span data-i18n="palette.warm">Warm Ink</span></button>
       <button type="button" data-palette="iridescent" aria-pressed="false"><span class="palette-swatch swatch-iridescent" aria-hidden="true"></span><span data-i18n="palette.iridescent">Iridescent</span></button>
+      <button type="button" data-palette="latte" aria-pressed="false"><span class="palette-swatch swatch-latte" aria-hidden="true"></span><span data-i18n="palette.latte">Latte Art</span></button>
     </div>
     <button type="button" class="about-button" id="about" aria-expanded="false" aria-controls="about-dialog" data-i18n="ink.about">ABOUT</button>
     <p class="sr-only" id="interaction-status" aria-live="polite"></p>

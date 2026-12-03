@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const options=[...document.querySelectorAll('.palette-switch[data-options="three"] button')];
+  const options=[...document.querySelectorAll('.palette-switch[data-options="four"] button')];
   const classic=document.body.dataset.page==='classic';
   const root=new URL('.',document.currentScript?.src||location.href);
   for(const button of options){

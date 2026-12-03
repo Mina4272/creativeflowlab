@@ -104,6 +104,7 @@
     if(toggle){toggle.textContent=language==='en'?'中文':'EN';toggle.setAttribute('aria-label',text('language.aria'));toggle.title=text('language.aria');}
     document.title=pageTitle();
     if(persist)try{localStorage.setItem('vanchuan-language',language);}catch{}
+    if(persist){const url=new URL(location.href);url.searchParams.set('lang',language);history.replaceState(null,'',url);}
     window.dispatchEvent(new CustomEvent('vanchuan:languagechange',{detail:{language}}));
   }
   let initial='en';

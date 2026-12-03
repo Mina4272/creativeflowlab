@@ -11,6 +11,7 @@
       if(classic&&name==='classic')return;
       const target=new URL(root);target.searchParams.set('palette',name);
       if(name==='iridescent')target.searchParams.set('quality','hd5');
+      const language=new URLSearchParams(location.search).get('lang');if(language)target.searchParams.set('lang',language);
       location.assign(target.href);
     });
   }

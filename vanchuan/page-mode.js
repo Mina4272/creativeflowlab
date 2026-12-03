@@ -11,20 +11,21 @@
     if(mode==='classic'){
       document.body.dataset.page='classic';document.body.dataset.palette='classic';
       await script('vanchuan-hook/flow-engine.js?v=1');
-      await script('classic-app.js?v=modes-6');
+      await script('classic-app.js?v=modes-7');
     }else{
       const response=await fetch(absolute('ink-view.html?v=modes-6'));if(!response.ok)throw Error('The selected ink view could not load.');
       const view=new DOMParser().parseFromString(await response.text(),'text/html');
-      await stylesheet('style.css?v=quality-5');
+      await stylesheet('style.css?v=quality-6');
       for(const style of document.querySelectorAll('[data-classic-style]'))style.disabled=true;
       document.body.replaceWith(view.body.cloneNode(true));document.body.dataset.page='ink';
       document.title=view.title;
-      for(const selector of ['meta[name="theme-color"]','meta[name="description"]'])document.querySelector(selector)?.setAttribute('content',view.querySelector(selector).getAttribute('content'));
+      for(const selector of ['meta[name="theme-color"]','meta[name="description"]']){const source=view.querySelector(selector),target=document.querySelector(selector);if(source&&target){target.setAttribute('content',source.getAttribute('content'));if(source.dataset.i18nContent)target.dataset.i18nContent=source.dataset.i18nContent;}}
       document.getElementById('page-icon')?.setAttribute('href',absolute('assets/icon.svg'));
       await script('fluid.js?v=quality-5');
-      await script('app.js?v=quality-5');
+      await script('app.js?v=quality-6');
     }
     await script('palette-controls.js?v=modes-6');
+    await script('language.js?v=1');
     document.documentElement.dataset.pageReady='true';delete document.documentElement.dataset.booting;
   }
   start().catch(error=>{

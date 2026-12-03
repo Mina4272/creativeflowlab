@@ -13,6 +13,7 @@
   let paletteName=parameters.get('palette')||(parameters.has('light')?'warm':savedPalette);
   if(!Object.hasOwn(paletteImages,paletteName))paletteName='warm';
   const status=document.getElementById('interaction-status');
+  const tx=key=>window.vanchuanI18n?.(key)??({ 'title.warm':'Ink / Water — Create Daily','title.iridescent':'Ink / Water — Iridescent','sound.ariaOn':'Turn sound off','sound.ariaOff':'Turn sound on','sound.onUpper':'SOUND ON','sound.offUpper':'SOUND OFF','status.audioError':'Audio could not start. You can try the sound button again.','status.inkRestored':'The original ink composition has been restored.','status.warmSelected':'Warm black-ink palette selected.','status.iridescentSelected':'Iridescent oil-film palette selected.','status.paletteError':'One palette could not load. The available palette is shown.','status.imageError':'The image is still visible, but the interactive renderer could not start.'}[key]||key);
   const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 
   const music=document.getElementById('ambient-audio'),waterDrop=document.getElementById('drop-audio');
@@ -24,12 +25,12 @@
     const advance=now=>{const t=clamp((now-start)/duration);music.volume=from+(target-from)*t;if(t<1)fadeId=requestAnimationFrame(advance);else if(!soundEnabled)music.pause();};
     fadeId=requestAnimationFrame(advance);
   }
-  function syncSound(){soundButton.setAttribute('aria-pressed',String(soundEnabled));soundButton.setAttribute('aria-label',soundEnabled?'Turn sound off':'Turn sound on');soundLabel.textContent=soundEnabled?'SOUND ON':'SOUND OFF';}
+  function syncSound(){soundButton.setAttribute('aria-pressed',String(soundEnabled));soundButton.setAttribute('aria-label',tx(soundEnabled?'sound.ariaOn':'sound.ariaOff'));soundLabel.textContent=tx(soundEnabled?'sound.onUpper':'sound.offUpper');}
   soundButton.addEventListener('click',async()=>{
     soundEnabled=!soundEnabled;const generation=++soundGeneration;syncSound();
     if(!soundEnabled){fadeTo(0,350);soundButton.dataset.playback='muted';return;}
     try{await music.play();if(generation!==soundGeneration||!soundEnabled)return;fadeTo(.35,1200);waterDrop.load();soundButton.dataset.playback='playing';}
-    catch{if(generation!==soundGeneration)return;soundEnabled=false;music.pause();syncSound();soundButton.dataset.playback='unavailable';status.textContent='Audio could not start. You can try the sound button again.';}
+    catch{if(generation!==soundGeneration)return;soundEnabled=false;music.pause();syncSound();soundButton.dataset.playback='unavailable';status.textContent=tx('status.audioError');}
   });
   let lastDrop=0;
   function dropSound(){if(!soundEnabled||performance.now()-lastDrop<180)return;lastDrop=performance.now();const drop=waterDrop.cloneNode();drop.volume=.28;drop.playbackRate=.9+Math.random()*.18;drop.play().catch(()=>{});}
@@ -44,8 +45,9 @@
     const compact=width<=600,size=compact?width*.43:Math.min(width*.281,height*.3885);
     const firstY=compact?height*.29+size*.75:height*.468;
     const secondY=compact?height*.48+size*1.04*.75:height*.815;
-    letterLine(context,'CREATE',width*(compact ? .04 : .057),firstY,size,.55);
-    letterLine(context,'DAILY',width*(compact ? .13 : .152),secondY,size*1.04,.55);
+    const chinese=document.documentElement.lang==='zh-Hant';
+    letterLine(context,chinese?'創作':'CREATE',width*(compact ? .04 : .057),firstY,size,chinese ? .88 : .55);
+    letterLine(context,chinese?'日常':'DAILY',width*(compact ? .13 : .152),secondY,size*1.04,chinese ? .88 : .55);
   }
   function dimensions(){
     const width=stage.clientWidth||innerWidth,height=stage.clientHeight||innerHeight;
@@ -74,7 +76,7 @@
     document.body.dataset.palette=paletteName;stage.dataset.palette=paletteName;
     for(const button of paletteButtons)button.setAttribute('aria-pressed',String(button.dataset.palette===paletteName));
     document.querySelector('meta[name="theme-color"]').setAttribute('content',paletteName==='iridescent'?'#020307':'#dce6df');
-    document.title=paletteName==='iridescent'?'Ink / Water — Iridescent':'Ink / Water — Create Daily';
+    document.title=tx(paletteName==='iridescent'?'title.iridescent':'title.warm');
   }
   function selectPalette(name){
     if(!Object.hasOwn(paletteImages,name)||name===paletteName)return;
@@ -82,10 +84,16 @@
     if(engine){const {width,height,dpr}=dimensions();paintType(width,height,dpr);engine.setPalette(selectedImage(),name==='iridescent'?1:0);engine.updateText();engine.draw();canvas.dataset.impulses='0';resize();wake();}
     try{localStorage.setItem('ink-water-palette',name);}catch{}
     const url=new URL(location.href);url.searchParams.set('palette',name);history.replaceState(null,'',url);
-    status.textContent=name==='iridescent'?'Iridescent oil-film palette selected.':'Warm black-ink palette selected.';
+    status.textContent=tx(name==='iridescent'?'status.iridescentSelected':'status.warmSelected');
   }
   for(const button of paletteButtons)button.addEventListener('click',()=>selectPalette(button.dataset.palette));
   syncPalette();
+  window.addEventListener('vanchuan:languagechange',()=>{
+    syncSound();
+    if(!engine)return;
+    const {width,height,dpr}=dimensions();paintType(width,height,dpr);engine.updateText();engine.draw();
+    density.setAttribute('aria-valuetext',document.documentElement.lang==='zh-Hant'?`${density.value}% 墨色`:`${density.value} percent ink`);
+  });
   function localPoint(event){const rect=stage.getBoundingClientRect();return {x:clamp((event.clientX-rect.left)/rect.width),y:clamp((event.clientY-rect.top)/rect.height)};}
   function interact(point,dx=0,dy=0,soft=false){
     if(!engine)return;
@@ -104,8 +112,8 @@
   },{passive:true});
   function release(event){if(drag?.id!==event.pointerId)return;if(event.type==='pointerup'){const point=localPoint(event),dx=point.x-drag.x,dy=point.y-drag.y;if(Math.hypot(dx,dy)>.0005)interact(point,dx,dy,true);}try{stage.releasePointerCapture?.(event.pointerId);}catch{}drag=null;}
   stage.addEventListener('pointerup',release);stage.addEventListener('pointercancel',release);stage.addEventListener('lostpointercapture',()=>{drag=null;});
-  density.addEventListener('input',()=>{if(!engine)return;engine.ink=Number(density.value)/100;engine.draw();density.setAttribute('aria-valuetext',`${density.value} percent ink`);});
-  function reset(){if(!engine)return;drag=null;density.value='50';density.setAttribute('aria-valuetext','50 percent ink');engine.ink=.5;engine.reset();status.textContent='The original ink composition has been restored.';canvas.dataset.impulses='0';wake();}
+  density.addEventListener('input',()=>{if(!engine)return;engine.ink=Number(density.value)/100;engine.draw();density.setAttribute('aria-valuetext',document.documentElement.lang==='zh-Hant'?`${density.value}% 墨色`:`${density.value} percent ink`);});
+  function reset(){if(!engine)return;drag=null;density.value='50';density.setAttribute('aria-valuetext',document.documentElement.lang==='zh-Hant'?'50% 墨色':'50 percent ink');engine.ink=.5;engine.reset();status.textContent=tx('status.inkRestored');canvas.dataset.impulses='0';wake();}
   document.getElementById('reset').addEventListener('click',reset);
 
   const menu=document.getElementById('menu-dialog'),about=document.getElementById('about-dialog');let returnFocus=null;
@@ -143,12 +151,12 @@
     document.fonts?.load('200px InkDisplay')||Promise.resolve(),
     (iridescentDesktop.decode?iridescentDesktop.decode():new Promise((resolve,reject)=>{iridescentDesktop.onload=resolve;iridescentDesktop.onerror=reject;})).then(()=>{desktopImageReady=true;},()=>{})
   ]).then(([available])=>{
-    if(!available.includes(paletteName)){paletteName=available.find(Boolean);if(!paletteName)throw Error('No palette images could load.');syncPalette();status.textContent='One palette could not load. The available palette is shown.';}
+    if(!available.includes(paletteName)){paletteName=available.find(Boolean);if(!paletteName)throw Error('No palette images could load.');syncPalette();status.textContent=tx('status.paletteError');}
     const background=selectedImage();
     const {width,height,dpr}=dimensions();paintType(width,height,dpr);
     try{engine=new window.InkFluid(canvas,background,textCanvas);}
     catch(error){console.warn('Using the compatible water renderer.',error.message);const compatible=canvas.cloneNode();canvas.replaceWith(compatible);canvas=compatible;engine=new window.InkFallback(canvas,background,textCanvas);}
     engine.palette=paletteName==='iridescent'?1:0;engine.resize(width,height,dpr);stage.classList.add('gpu-type');stage.dataset.engine=canvas.dataset.engine;stage.dataset.ready='true';
     resize();stage.dataset.motion='continuous-current';stage.dataset.quality='native-source-hd';wake();
-  }).catch(error=>{console.error('The ink artwork could not load.',error);stage.dataset.ready='error';status.textContent='The image is still visible, but the interactive renderer could not start. Reload to try again.';});
+  }).catch(error=>{console.error('The ink artwork could not load.',error);stage.dataset.ready='error';status.textContent=tx('status.imageError');});
 })();

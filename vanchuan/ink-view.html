@@ -4,39 +4,41 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#dce6df">
-  <meta name="description" content="Ink suspended in water. Touch gently, watch the current unfold.">
+  <meta name="description" content="Ink suspended in water. Touch gently, watch the current unfold." data-i18n-content="meta.inkDescription">
   <title>Ink / Water — Create Daily</title>
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/bodoni-moda.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/ink-background.png" as="image">
-  <link rel="stylesheet" href="style.css?v=quality-5">
+  <link rel="stylesheet" href="style.css?v=quality-6">
   <link rel="stylesheet" href="palette-controls.css?v=modes-6">
   <script src="fluid.js?v=quality-5" defer></script>
-  <script src="app.js?v=quality-5" defer></script>
+  <script src="app.js?v=quality-6" defer></script>
   <script src="palette-controls.js?v=modes-6" defer></script>
+  <script src="language.js?v=1" defer></script>
 </head>
 <body data-page="ink">
   <audio id="ambient-audio" src="audio/ambient.mp3" preload="none" loop></audio>
   <audio id="drop-audio" src="audio/drop.mp3" preload="none"></audio>
-  <main class="ink-stage" id="stage" aria-label="Ink and water interactive artwork">
+  <main class="ink-stage" id="stage" aria-label="Ink and water interactive artwork" data-i18n-aria="ink.mainLabel">
     <canvas id="ink-canvas" aria-hidden="true"></canvas>
-    <h1 class="type" aria-label="Create Daily"><span class="type-create">CREATE</span><span class="type-daily">DAILY</span></h1>
-    <button type="button" id="reset" class="symbol-button" aria-label="Reset the ink and water"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M5.7 5.7l12.6 12.6M5.7 18.3 18.3 5.7"/></svg></button>
-    <header class="toolbar" aria-label="Artwork controls">
-      <span class="edition">INK / WATER</span><span class="divider" aria-hidden="true"></span>
-      <button type="button" id="sound" aria-label="Turn sound on" aria-pressed="false"><span id="sound-label">SOUND OFF</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3Z"/><path class="mute" d="m16 9 5 6m0-6-5 6"/><path class="playing" d="M16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/></svg></button>
-      <button type="button" id="menu" class="menu-button" aria-label="Open menu" aria-expanded="false" aria-controls="menu-dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <h1 class="type" aria-label="Create Daily" data-i18n-aria="ink.titleAria"><span class="type-create">CREATE</span><span class="type-daily">DAILY</span></h1>
+    <button type="button" id="reset" class="symbol-button" aria-label="Reset the ink and water" data-i18n-aria="ink.resetAria"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M5.7 5.7l12.6 12.6M5.7 18.3 18.3 5.7"/></svg></button>
+    <header class="toolbar" aria-label="Artwork controls" data-i18n-aria="ink.toolbar">
+      <span class="edition" data-i18n="ink.edition">INK / WATER</span><span class="divider" aria-hidden="true"></span>
+      <button type="button" id="sound" aria-label="Turn sound on" data-i18n-aria="sound.ariaOff" aria-pressed="false"><span id="sound-label" data-i18n="sound.offUpper">SOUND OFF</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3Z"/><path class="mute" d="m16 9 5 6m0-6-5 6"/><path class="playing" d="M16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/></svg></button>
+      <button type="button" class="language-toggle" id="language-toggle" aria-label="Switch to Traditional Chinese" data-i18n-aria="language.aria">中文</button>
+      <button type="button" id="menu" class="menu-button" aria-label="Open menu" data-i18n-aria="ink.menuAria" aria-expanded="false" aria-controls="menu-dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
     </header>
-    <label class="ink-control" for="ink-amount"><span>INK</span><input id="ink-amount" type="range" min="0" max="100" value="50" aria-label="Ink intensity"></label>
-    <div class="palette-switch" data-options="three" role="group" aria-label="Page style">
-      <button type="button" data-palette="classic" aria-pressed="false"><span class="palette-swatch swatch-classic" aria-hidden="true"></span>Classic</button>
-      <button type="button" data-palette="warm" aria-pressed="true"><span class="palette-swatch swatch-warm" aria-hidden="true"></span>Warm Ink</button>
-      <button type="button" data-palette="iridescent" aria-pressed="false"><span class="palette-swatch swatch-iridescent" aria-hidden="true"></span>Iridescent</button>
+    <label class="ink-control" for="ink-amount"><span data-i18n="ink.density">INK</span><input id="ink-amount" type="range" min="0" max="100" value="50" aria-label="Ink intensity" data-i18n-aria="ink.densityAria"></label>
+    <div class="palette-switch" data-options="three" role="group" aria-label="Page style" data-i18n-aria="palette.group">
+      <button type="button" data-palette="classic" aria-pressed="false"><span class="palette-swatch swatch-classic" aria-hidden="true"></span><span data-i18n="palette.classic">Classic</span></button>
+      <button type="button" data-palette="warm" aria-pressed="true"><span class="palette-swatch swatch-warm" aria-hidden="true"></span><span data-i18n="palette.warm">Warm Ink</span></button>
+      <button type="button" data-palette="iridescent" aria-pressed="false"><span class="palette-swatch swatch-iridescent" aria-hidden="true"></span><span data-i18n="palette.iridescent">Iridescent</span></button>
     </div>
-    <button type="button" class="about-button" id="about" aria-expanded="false" aria-controls="about-dialog">ABOUT</button>
+    <button type="button" class="about-button" id="about" aria-expanded="false" aria-controls="about-dialog" data-i18n="ink.about">ABOUT</button>
     <p class="sr-only" id="interaction-status" aria-live="polite"></p>
   </main>
-  <dialog id="menu-dialog" class="dialog" aria-labelledby="menu-title"><button type="button" class="close-dialog" aria-label="Close menu">Close</button><div class="dialog-content"><p class="eyebrow" id="menu-title">INK / WATER</p><nav aria-label="Artwork menu"><button type="button" id="menu-resume">Return to the water.</button><button type="button" id="menu-reset">Begin again.</button><button type="button" id="menu-about">About the experience.</button></nav></div></dialog>
-  <dialog id="about-dialog" class="dialog" aria-labelledby="about-title"><button type="button" class="close-dialog" aria-label="Close about">Close</button><div class="dialog-content about-content"><p class="eyebrow">INK / WATER</p><h2 id="about-title">A moment,<br>in motion.</h2><p>Touch the surface lightly. A pressure pulse sends ripples outward, bending light and stirring the ink. Drag slowly to introduce a local current. Let go and watch it settle.</p><p>Choose Warm ink for soft daylight and black ink, or Iridescent for a dark surface with cyan, violet, pink and gold oil-film colors. Both palettes respond to your touch.</p><p>Use the ink slider to change the density, the corner symbol to restore the current palette, and sound to add a quiet water ambience.</p><p class="about-detail">An interactive study based on your selected ink artwork. The motion is a real-time two-dimensional approximation of water and dye.</p></div></dialog>
+  <dialog id="menu-dialog" class="dialog" aria-labelledby="menu-title" data-i18n-aria="ink.menuDialog"><button type="button" class="close-dialog" aria-label="Close menu" data-i18n-aria="ink.closeMenu" data-i18n="dialog.close">Close</button><div class="dialog-content"><p class="eyebrow" id="menu-title" data-i18n="ink.edition">INK / WATER</p><nav aria-label="Artwork menu" data-i18n-aria="ink.menuNav"><button type="button" id="menu-resume" data-i18n="ink.resume">Return to the water.</button><button type="button" id="menu-reset" data-i18n="ink.begin">Begin again.</button><button type="button" id="menu-about" data-i18n="ink.aboutExperience">About the experience.</button></nav></div></dialog>
+  <dialog id="about-dialog" class="dialog" aria-labelledby="about-title" data-i18n-aria="ink.aboutDialog"><button type="button" class="close-dialog" aria-label="Close about" data-i18n-aria="ink.closeAbout" data-i18n="dialog.close">Close</button><div class="dialog-content about-content"><p class="eyebrow" data-i18n="ink.edition">INK / WATER</p><h2 id="about-title" data-i18n-html="ink.aboutTitle">A moment,<br>in motion.</h2><p data-i18n="ink.about1">Touch the surface lightly. A pressure pulse sends ripples outward, bending light and stirring the ink. Drag slowly to introduce a local current. Let go and watch it settle.</p><p data-i18n="ink.about2">Choose Warm ink for soft daylight and black ink, or Iridescent for a dark surface with cyan, violet, pink and gold oil-film colors. Both palettes respond to your touch.</p><p data-i18n="ink.about3">Use the ink slider to change the density, the corner symbol to restore the current palette, and sound to add a quiet water ambience.</p><p class="about-detail" data-i18n="ink.aboutDetail">An interactive study based on your selected ink artwork. The motion is a real-time two-dimensional approximation of water and dye.</p></div></dialog>
 </body>
 </html>

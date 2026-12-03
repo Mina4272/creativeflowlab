@@ -11,6 +11,7 @@
 .symbol-button{position:absolute;z-index:5;top:3px;left:8px;width:44px;height:44px;display:grid;place-items:center;padding:0}
 .symbol-button svg{width:22px;height:22px;padding:3px;border:1px solid #2033298c;stroke-width:1}
 .toolbar{position:absolute;z-index:5;top:2px;right:9px;display:flex;align-items:center;gap:14px;height:40px;letter-spacing:.12em;font-size:clamp(8px,.94vw,12px);white-space:nowrap}
+.toolbar .language-toggle{min-height:32px;padding:0 1px;font:inherit;letter-spacing:inherit}
 .edition{letter-spacing:.17em}.divider{height:12px;width:1px;background:#243a2a75;margin:0 6px}
 #sound{display:flex;align-items:center;gap:7px;padding:0;min-height:40px;letter-spacing:.14em;font-size:inherit}
 #sound svg{width:18px;height:18px;stroke-width:1.15}#sound svg path:first-child{fill:none}.playing{display:none}#sound[aria-pressed=true] .playing{display:block}#sound[aria-pressed=true] .mute{display:none}

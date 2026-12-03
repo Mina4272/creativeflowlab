@@ -1,15 +1,16 @@
 (() => {
   'use strict';
   const stage=document.getElementById('experience'),status=document.getElementById('status');
+  const tx=key=>window.vanchuanI18n?.(key)??({ 'sound.ariaOn':'Turn sound off','sound.ariaOff':'Turn sound on','sound.on':'Sound on','sound.off':'Sound off','status.flowRestored':'The creative current has been restored.','status.soundError':'Sound could not start. You can try again.','status.currentError':'The artwork is visible. Reload to restart the interactive surface.'}[key]||key);
   let canvas=document.getElementById('current-canvas'),engine=null,frame=0,last=0,drag=null,lastMove=0,disposed=false,frames=0;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)'),background=new Image();background.src='vanchuan-hook/assets/creative-current.png';
   const blank=document.createElement('canvas');blank.width=2;blank.height=2;
   const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
   const modes={
-    brand:{copy:'Look beyond the surface. Find the essence.',strength:.8,dx:-.008,dy:.006},
-    design:{copy:'Turn imagination into form, rhythm and emotion.',strength:1,dx:.012,dy:-.003},
-    music:{copy:'Find the rhythm. Make the experience resonate.',strength:.7,dx:.003,dy:.013},
-    technology:{copy:'Connect creativity with practical, working solutions.',strength:1.1,dx:-.01,dy:-.008}
+    brand:{copy:'copy.brand',strength:.8,dx:-.008,dy:.006},
+    design:{copy:'copy.design',strength:1,dx:.012,dy:-.003},
+    music:{copy:'copy.music',strength:.7,dx:.003,dy:.013},
+    technology:{copy:'copy.technology',strength:1.1,dx:-.01,dy:-.008}
   };
   let mode='brand',reducedUntil=0;
   const dialogs=[...document.querySelectorAll('dialog')],focusReturns=new WeakMap();
@@ -41,12 +42,13 @@
   const invitation=document.getElementById('flow-invitation');
   function invitationPoint(){const r=invitation.getBoundingClientRect();return point({clientX:r.left+r.width/2,clientY:r.top+r.height/2});}
   invitation.addEventListener('click',()=>{stir(invitationPoint());drop();});
-  function reset(){if(!engine)return;drag=null;engine.reset();canvas.dataset.impulses='0';status.textContent='The creative current has been restored.';wake();}
+  function syncDisciplineCopy(){document.getElementById('discipline-copy').textContent=tx(modes[mode].copy);}
+  function reset(){if(!engine)return;drag=null;engine.reset();canvas.dataset.impulses='0';status.textContent=tx('status.flowRestored');wake();}
   document.getElementById('reset').addEventListener('click',reset);
   for(const button of document.querySelectorAll('[data-discipline]'))button.addEventListener('click',()=>{
     const next=button.dataset.discipline;if(next===mode||!Object.hasOwn(modes,next))return;mode=next;stage.dataset.discipline=mode;
     for(const option of document.querySelectorAll('[data-discipline]'))option.setAttribute('aria-pressed',String(option===button));
-    document.getElementById('discipline-copy').textContent=modes[mode].copy;const selected=modes[mode];stir(invitationPoint(),selected.dx,selected.dy,true);
+    syncDisciplineCopy();const selected=modes[mode];stir(invitationPoint(),selected.dx,selected.dy,true);
   });
   for(const trigger of document.querySelectorAll('[data-open]'))trigger.addEventListener('click',()=>{
     const dialog=document.getElementById(trigger.dataset.open);for(const other of dialogs)if(other.open)other.close();focusReturns.set(dialog,trigger);dialog.showModal();drag=null;
@@ -62,13 +64,14 @@
 
   const music=document.getElementById('ambient-audio'),water=document.getElementById('drop-audio'),sound=document.getElementById('sound');
   let soundOn=false,soundGeneration=0,fade=0,lastDrop=0;music.volume=0;
-  function syncSound(){sound.setAttribute('aria-pressed',String(soundOn));sound.setAttribute('aria-label',soundOn?'Turn sound off':'Turn sound on');document.getElementById('sound-label').textContent=soundOn?'Sound on':'Sound off';}
+  function syncSound(){sound.setAttribute('aria-pressed',String(soundOn));sound.setAttribute('aria-label',tx(soundOn?'sound.ariaOn':'sound.ariaOff'));document.getElementById('sound-label').textContent=tx(soundOn?'sound.on':'sound.off');}
+  window.addEventListener('vanchuan:languagechange',()=>{syncDisciplineCopy();syncSound();});
   function fadeTo(target,duration){cancelAnimationFrame(fade);const start=performance.now(),from=music.volume;function advance(now){const t=clamp((now-start)/duration);music.volume=from+(target-from)*t;if(t<1)fade=requestAnimationFrame(advance);else if(!soundOn)music.pause();}fade=requestAnimationFrame(advance);}
   sound.addEventListener('click',async()=>{
     soundOn=!soundOn;const generation=++soundGeneration;syncSound();
     if(!soundOn){fadeTo(0,350);sound.dataset.playback='muted';return;}
     try{await music.play();if(generation!==soundGeneration||!soundOn)return;fadeTo(.23,1200);water.load();sound.dataset.playback='playing';}
-    catch{if(generation!==soundGeneration)return;soundOn=false;syncSound();status.textContent='Sound could not start. You can try again.';}
+    catch{if(generation!==soundGeneration)return;soundOn=false;syncSound();status.textContent=tx('status.soundError');}
   });
   function drop(){if(!soundOn||performance.now()-lastDrop<200)return;lastDrop=performance.now();const note=water.cloneNode();note.volume=.17;note.playbackRate=.93+Math.random()*.1;note.play().catch(()=>{});}
   document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(frame);frame=0;drag=null;music.pause();}else{wake();if(soundOn)music.play().catch(()=>{soundOn=false;syncSound();});}});
@@ -80,5 +83,5 @@
     try{engine=new window.InkFluid(canvas,background,blank);engine.palette=1;engine.resize(width,height,dpr);}
     catch(error){console.warn('Using the compatible creative-current renderer.',error.message);try{engine?.dispose();}catch{}const next=canvas.cloneNode();canvas.replaceWith(next);canvas=next;engine=new window.InkFallback(canvas,background,blank);engine.palette=1;engine.resize(width,height,dpr);}
     stage.dataset.engine=canvas.dataset.engine;stage.dataset.ready='true';stage.dataset.discipline=mode;resize();wake();
-  }).catch(error=>{console.error('The creative current could not start.',error);stage.dataset.ready='error';status.textContent='The artwork is visible. Reload to restart the interactive surface.';});
+  }).catch(error=>{console.error('The creative current could not start.',error);stage.dataset.ready='error';status.textContent=tx('status.currentError');});
 })();

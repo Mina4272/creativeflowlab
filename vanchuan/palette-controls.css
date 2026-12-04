@@ -21,3 +21,4 @@ body[data-page=classic] .palette-switch[data-options=four]{position:static;trans
 @media(max-width:600px){.palette-switch[data-options=four] button{font-size:13px;gap:7px;padding:8px}.palette-switch[data-options=four] .palette-swatch{width:13px;height:13px}}
 @media(max-width:460px){.palette-switch[data-options=four]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(300px,calc(100vw - 32px));max-width:calc(100vw - 32px)}.palette-switch[data-options=four] button{justify-content:flex-start;min-width:0}}
 @media(max-width:360px){.palette-switch[data-options=four] button{font-size:12px;gap:6px;padding:8px 6px}.palette-switch[data-options=four] .palette-swatch{width:12px;height:12px}}
+@media(max-width:460px){.palette-switch[data-options=four]{width:min(320px,calc(100vw - 32px));padding:5px}.palette-switch[data-options=four] button{min-height:44px;padding:8px 9px}}

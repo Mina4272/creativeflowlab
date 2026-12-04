@@ -109,8 +109,8 @@
     if(persist){const url=new URL(location.href);url.searchParams.set('lang',language);history.replaceState(null,'',url);}
     window.dispatchEvent(new CustomEvent('vanchuan:languagechange',{detail:{language}}));
   }
-  let initial='en';
-  try{if(localStorage.getItem('vanchuan-language')==='zh')initial='zh';}catch{}
+  let initial='zh';
+  try{const saved=localStorage.getItem('vanchuan-language');if(saved==='en'||saved==='zh')initial=saved;}catch{}
   const queryLanguage=new URLSearchParams(location.search).get('lang');
   if(queryLanguage==='en'||queryLanguage==='zh')initial=queryLanguage;
   document.getElementById('language-toggle')?.addEventListener('click',()=>apply(language==='en'?'zh':'en'));

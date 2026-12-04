@@ -13,7 +13,7 @@
       await script('vanchuan-hook/flow-engine.js?v=1');
       await script('classic-app.js?v=modes-7');
     }else{
-      const response=await fetch(absolute('ink-view.html?v=modes-7'));if(!response.ok)throw Error('The selected ink view could not load.');
+      const response=await fetch(absolute('ink-view.html?v=modes-8'));if(!response.ok)throw Error('The selected ink view could not load.');
       const view=new DOMParser().parseFromString(await response.text(),'text/html');
       await stylesheet('style.css?v=quality-7');
       for(const style of document.querySelectorAll('[data-classic-style]'))style.disabled=true;
@@ -25,7 +25,7 @@
       await script('app.js?v=quality-7');
     }
     await script('palette-controls.js?v=modes-8');
-    await script('language.js?v=2');
+    await script('language.js?v=3');
     document.documentElement.dataset.pageReady='true';delete document.documentElement.dataset.booting;
   }
   start().catch(error=>{

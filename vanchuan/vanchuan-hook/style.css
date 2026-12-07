@@ -127,3 +127,7 @@ body[data-page=classic],body[data-page=classic] *{-webkit-user-select:none;user-
   .hero-actions{margin-top:8px}
   .experience-footer{padding-bottom:calc(5px + env(safe-area-inset-bottom))}
 }
+@media(max-width:700px){
+  .main-nav,.hero .text-button,.flow-invitation,.disciplines{display:none!important}
+  .hero{padding-bottom:16px}
+}

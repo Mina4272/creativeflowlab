@@ -24,8 +24,8 @@
       await script('fluid.js?v=quality-5');
       await script('app.js?v=quality-7');
     }
-    await script('palette-controls.js?v=modes-8');
-    await script('language.js?v=4');
+    await script('palette-controls.js?v=modes-9');
+    await script('language.js?v=5');
     document.documentElement.dataset.pageReady='true';delete document.documentElement.dataset.booting;
   }
   start().catch(error=>{

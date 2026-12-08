@@ -15,4 +15,22 @@
       location.assign(target.href);
     });
   }
+  const footer=document.querySelector('.experience-footer');
+  const toggle=document.getElementById('mobile-controls-toggle');
+  if(classic&&footer&&toggle){
+    const setOpen=open=>{
+      footer.classList.toggle('is-open',open);
+      toggle.setAttribute('aria-expanded',String(open));
+    };
+    toggle.addEventListener('click',()=>setOpen(toggle.getAttribute('aria-expanded')!=='true'));
+    document.addEventListener('click',event=>{
+      if(toggle.getAttribute('aria-expanded')==='true'&&!footer.contains(event.target))setOpen(false);
+    });
+    document.addEventListener('keydown',event=>{
+      if(event.key==='Escape'&&toggle.getAttribute('aria-expanded')==='true'){
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  }
 })();

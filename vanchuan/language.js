@@ -59,7 +59,7 @@
       'language.aria':'切換為英文','skip':'跳至頁面介紹','main.label':'梵川設計互動介紹','brand.aria':'梵川設計首頁','nav.aria':'主選單',
       'nav.work':'精選作品','nav.studio':'關於梵川','nav.talk':'洽談合作',
       'hero.eyebrow':'由本質，走向流動','hero.think':'思考。','hero.create':'創造。','hero.flow':'流動。',
-      'hero.description':'讓設計、音樂與科技<br>匯聚成有意義的體驗。','hero.chinese':'讓想法成形，讓創意持續流動。',
+      'hero.description':'讓設計、音樂與科技，<br>匯聚成有意義的體驗。','hero.chinese':'讓想法成形，讓創意持續流動。',
       'hero.explore':'探索作品','hero.approach':'我們的理念','hero.invitation':'讓想法<br><em>開始流動。</em>','hero.invitationAria':'讓創意開始流動',
       'hero.caption1':'扎根於本質。','hero.caption2':'驅動於想像。',
       'footer.disciplines':'探索創意領域','footer.disciplineGroup':'創意領域',
